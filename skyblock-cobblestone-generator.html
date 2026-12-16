@@ -1,0 +1,136 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Как сделать генератор булыжника в Майнкрафте и не потерять единственную лаву на Skyblock</title><style>*{box-sizing:border-box}
+:root{--ink:#172a2a;--sub:#506861;--leaf:#096147;--edge:#d7e1d9;--paper:#fcfdf9;--tint:#edf4ef;--gold:#ffdf92}
+html{scroll-padding-top:22px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.68 "Segoe UI",Arial,sans-serif}
+article{width:min(760px,100%);margin:0 auto;padding:clamp(28px,5vw,68px) 0}
+a{color:var(--leaf);text-decoration-thickness:1px;text-underline-offset:.2em;overflow-wrap:anywhere}
+a:hover{color:#aa501a}
+main{width:min(1210px,94%);margin:auto;display:grid;grid-template-columns:255px minmax(0,1fr);gap:clamp(26px,5vw,84px)}
+nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 45px);overflow:auto;border-right:1px solid var(--edge);padding:16px 21px 16px 2px}
+nav a,.back{display:flex;text-decoration:none;font-size:15px;line-height:1.33;color:var(--ink);gap:12px;padding:13px 10px;border-radius:6px;align-items:flex-start;font-weight:600}
+nav a:hover,.back:hover{background:#e5efdf;color:#16543f}
+nav small,.back span{color:var(--leaf);font:600 12px/1.65 Consolas,monospace}
+nav strong{font-size:20px;letter-spacing:-.7px;display:flex;align-items:center;gap:12px;margin:0 10px 24px}
+.logo{width:24px;height:24px;background:linear-gradient(to bottom,#76a863 0 34%,#13543c 34% 64%,#22423b 64%);box-shadow:inset -8px 0 #0001}
+.herotext{margin:42px 0 0;background:#113e36;color:#fff;padding:36px 40px;border-radius:15px}
+.herotext h1{font-size:clamp(33px,4.2vw,52px);line-height:1.06;letter-spacing:-1.6px;max-width:680px;margin:13px 0}
+.herotext p{color:#c4e6d4;margin:0 0 14px}
+.herotext span{font-size:12px;letter-spacing:1.6px;color:var(--gold);font-weight:bold;text-transform:uppercase}
+.herotext b{font-size:15px;font-weight:500;display:inline-block;margin:14px 18px 0 0;color:#e3eedb}
+.wrap{min-width:0;width:min(820px,100%);margin-right:auto}
+section{border-bottom:1px solid var(--edge);padding:56px 0 36px}
+section article{padding:10px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;color:var(--sub);font-size:14px;margin:0 auto 12px;width:min(100%,760px);font-variant-numeric:tabular-nums}
+.meta b{color:var(--leaf);font-size:13px;text-transform:uppercase;letter-spacing:1.6px}
+article h1,article h2{line-height:1.16;letter-spacing:-.03em;text-wrap:balance}
+article h1{font-size:clamp(30px,3.8vw,43px);margin:0 0 24px}
+article h1+p{font:500 1.16em/1.58 "Segoe UI",sans-serif;color:#314f49}
+article h2{font-size:clamp(24px,2.4vw,30px);margin:1.65em 0 .75em}
+article p{margin:1em 0}
+article ul,article ol{padding-left:1.35em}
+article li{margin:0 0 .66em;padding-left:.35em}
+article li::marker{font-weight:bold;color:var(--leaf)}
+article figure{margin:1.75em 0}
+figure img{display:block;width:auto;max-width:100%;height:auto;max-height:650px;margin:auto;border-radius:9px}
+figcaption{color:var(--sub);font:14px/1.48 "Segoe UI",sans-serif;margin:9px 0 0;text-align:center}
+.scroller{overflow-x:auto;margin:1.4em 0;border-radius:9px;border:1px solid var(--edge)}
+table{font:15px/1.45 "Segoe UI",sans-serif;width:100%;border-spacing:0;border-collapse:collapse;text-align:left;background:#fff}
+td,th{padding:11px 13px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{background:#1c5145;color:#fff;font-weight:600}
+tr:nth-child(even){background:var(--tint)}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600}
+code{font: .92em Consolas,monospace;background:#e9f2e9;border-radius:4px;padding:.13em .28em;overflow-wrap:anywhere}
+article p.question{font-size:1.04em;margin:1.4em 0 .15em;line-height:1.45}
+article p.question+p{margin-top:.4em}
+.back{width:fit-content;margin-left:auto}
+.single{padding:0 22px}
+@media(max-width:910px){
+main{display:flex;flex-direction:column;gap:0;max-width:760px;width:92%}
+nav{position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr;border:0;border-bottom:1px solid var(--edge);padding:22px 0 12px}
+nav strong{grid-column:span 2;margin-bottom:12px}
+nav a{font-size:14px;padding:9px 7px;gap:6px}
+.herotext{margin-top:20px;padding:25px}
+section{padding:32px 0 22px}
+}
+@media(max-width:550px){
+body{font-size:16px}.single{padding:0 16px}article h1{font-size:29px}article h2{font-size:24px}
+table{font-size:14px}td,th{padding:8px}
+nav a{font-size:13px}nav small{font-size:11px}
+.herotext{padding:20px}.herotext h1{font-size:30px}
+}
+@media print{body{color:black;background:white;font-size:11pt}nav,.herotext,.back,.meta{display:none}main,section,article,.wrap{display:block;width:100%;padding:0;border:0;margin:0}section+section{break-before:page}figure,table,tr{break-inside:avoid}h1,h2,.question{break-after:avoid}figure img{max-height:9cm}table{font-size:9pt}th{color:black}td,th{padding:5px}a{color:black}}
+</style></head><body class="single"><article><h1>Как сделать генератор булыжника в Майнкрафте и не потерять единственную лаву на Skyblock</h1>
+<p>Если на месте будущего генератора у вас уже лежит обсидиан, вы наверняка запомнили этот звук. Вода добралась до источника лавы. В обычном мире можно принести ещё одно ведро, а на крошечном острове над пустотой второй попытки может и не быть.</p>
+<p>Простой генератор занимает четыре клетки в длину. Секрет в глубине второй клетки. Вода должна провалиться туда прежде, чем вы откроете ей путь к лаве. Ниже разберём, как проверить это бесплатно и как добыть первую стопку булыжника, сохранив дерево, землю и ведро.</p>
+<h2>Что лежит на стартовом острове</h2>
+<p>Для примера возьмём Minimalist Skyblock Hardcore для Minecraft Java 26.1.2. Здесь есть дерево, сундук, лёд и лава. Под островом висит рамка портала в Энд. Автор оставил Нижний мир пустым, так что рассчитывать на быструю вылазку к лавовому озеру в этом прохождении не стоит.</p>
+<p>Сама карта и версия мира доступны на MineBaza — <a href="https://minebaza.ru/maps/minimalist-skyblock/">https://minebaza.ru/maps/minimalist-skyblock/</a>. Перед первым запуском сохраните исходный архив. В хардкоре после гибели персонажа для новой попытки пригодится свежая копия мира.</p>
+<figure><img alt="Стартовый остров Minimalist Skyblock Hardcore с деревом, сундуком и рамкой портала внизу" height="394" loading="lazy" src="skyblock-cobblestone-generator-1.webp" width="388"/><figcaption>Стартовый остров Minimalist Skyblock Hardcore с деревом, сундуком и рамкой портала внизу.</figcaption></figure>
+<p>Оглянитесь, присядьте у края и оцените толщину острова сбоку. Для углубления понадобится минимум три слоя вместе с дном. Если под выбранным рядом всего два слоя, сначала нарастите бортики над поверхностью. Прокопать последний блок насквозь над пустотой гораздо проще, чем потом вернуть потерянную землю.</p>
+<p>Содержимое сундука пока оставьте внутри. Разберите часть ствола, сделайте верстак и деревянную кирку. Верхнее бревно можно временно сохранить в кроне. Листья, которые остаются связаны с деревом, дадут вам время расширить площадку для падающих саженцев.</p>
+<h2>Схема генератора на четыре клетки</h2>
+<p>Представьте один ряд A, B, C, D. Смотреть удобнее с длинной стороны, чтобы каждая клетка была перед глазами. По бокам нужны сплошные бортики, а на обоих концах ряда — стенки. Подойдут земля и камень. Деревянные детали около лавы рискуют загореться.</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Клетка</th>
+<th>На сколько блоков копать от поверхности</th>
+<th>Что должно оказаться внутри</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1</td>
+<td>Источник воды</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2</td>
+<td>Водяной поток, уходящий вниз</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Сначала 0, затем 1</td>
+<td>Сначала земляная перемычка, потом булыжник</td>
+</tr>
+<tr>
+<td>D</td>
+<td>1</td>
+<td>Источник лавы</td>
+</tr>
+</tbody>
+</table></div>
+<p>Главное удобство этой схемы в том, что клетку C можно до последнего оставить целой. Получится глубокая ямка для воды слева и отдельная лунка для лавы справа. Между ними пока стоит блок земли.</p>
+<ol>
+<li>Выкопайте A и B. Под нижней клеткой B должно остаться твёрдое дно. Проверьте стенки со стороны пустоты.</li>
+<li>Выкопайте D и положите вынутую землю в сундук. Осмотрите площадку ещё раз со стороны будущей рабочей позиции.</li>
+<li>Поставьте обычный блок льда в A. Под ним должен быть твёрдый блок. Сломайте лёд рукой без «Шёлкового касания». Появится источник, и вода потечёт в B.</li>
+<li>Уберите землю из C, пока лава в ведре. Вода должна уходить в углубление B. Если C или D залило, верните перемычку и проверьте глубину B.</li>
+<li>Только когда обе правые клетки сухие, вылейте лаву в D. Отойдите от края и подождите, пока поток доползёт до воды.</li>
+</ol>
+<figure><img alt="Рабочий генератор в разрезе и сверху. Слева вода уходит в углубление, справа остаётся лава" height="900" loading="lazy" src="skyblock-cobblestone-generator-2.png" width="1449"/><figcaption>Рабочий генератор в разрезе и сверху. Слева вода уходит в углубление, справа остаётся лава.</figcaption></figure>
+<p>На нижней половине кадра хорошо видно, какую клетку добывать. Серый блок лежит вплотную к оранжевой лаве. Синий участок занимает две клетки, хотя источник воды здесь только один.</p>
+<h2>Где встать с киркой</h2>
+<p>Подойдите сбоку к клетке C так, чтобы вода была слева, лава справа, а прицел смотрел поперёк канала. Освободите место за спиной. Если добытый предмет вылетает назад, приятно иметь там хотя бы два блока пола.</p>
+<p>Сломайте первый булыжник киркой и сразу отпустите кнопку добычи. Дождитесь следующего блока. После третьего удачного цикла можно убрать ведро в сундук. Перед тем как зажать кнопку добычи надолго, проверьте, какой блок окажется под прицелом в паузе между появлениями булыжника. Иначе кирка успеет продырявить дальний бортик.</p>
+<p>Время от времени добыча сгорает в лаве. Попробуйте стоять ближе к передней грани C и направить прицел немного вниз, сохраняя под ногами целый блок. На первых минутах важнее стабильность. Перестройку канала ради пары потерянных предметов лучше отложить до появления нормального пола.</p>
+<h2>Куда потратить первые 32 булыжника</h2>
+<p>Сначала пустите три блока на каменную кирку. Ещё три превратите в шесть плит из булыжника. Из оставшихся 26 блоков отложите восемь на печь, остальные 18 дадут ещё 36 плит. Получится 42 плиты для расширения острова, одна новая кирка и запас под печь.</p>
+<ul>
+<li>Закройте плитами край под выступающей кроной. Сначала пройдите со стороны пустоты, куда вероятнее всего улетят саженцы.</li>
+<li>Расширьте рабочее место у генератора. Оставьте свободный проход к сундуку и верстаку.</li>
+<li>Посадите первый саженец на землю подальше от лавы. Второй, если выпадет, сохраните отдельно.</li>
+<li>Оставьте хотя бы один блок с травой и присоедините к нему землю для будущей лужайки. Булыжник из генератора пополнить легче.</li>
+</ul>
+<p>На плитах в нижней половине блока обычные враждебные мобы не появляются. Полные блоки вокруг верстака и стартовый остров всё равно потребуют освещения. В печи можно обжечь бревно на древесный уголь и соединить уголь с палкой, чтобы получить четыре факела.</p>
+<h2>Частые вопросы о воде, обсидиане и ремонте генератора</h2>
+<p class="question"><strong>Можно забрать лаву из обсидиана пустым ведром?</strong></p>
+<p>В обычной одиночной игре такой механики нет. Некоторые серверы Skyblock добавляют собственное восстановление. Проверьте правила конкретного сервера. На одиночной карте с единственным источником иногда быстрее начать заново из сохранённого архива.</p>
+<p class="question"><strong>Почему появляется гладкий на вид камень?</strong></p>
+<p>Проверьте высоту. Если лава течёт на воду сверху, взаимодействие отличается от боковой встречи потоков. Для этой схемы A, C и D должны находиться на одном уровне. Ниже опускается только дно B.</p>
+<p class="question"><strong>Лёд исчез, а вода не появилась. Что проверить?</strong></p>
+<p>Обычный лёд нуждается в подходящей опоре снизу. Плотный и синий лёд после разрушения воды не дают. Если играете на другой карте, сначала прочитайте название блока в сундуке.</p>
+<p class="question"><strong>Когда можно разобрать земляные стенки?</strong></p>
+<p>Как только хватит камня на замену, заберите ведром источник лавы и дождитесь исчезновения потока. Оставьте водяную часть на месте, замените боковые блоки по одному и снова посмотрите на сухую клетку D. Этот короткий тест пригодится при каждой перестройке острова.</p></article></body></html>
